@@ -14,7 +14,8 @@ namespace Banking.Tests
         {
             DateTime today = DateTime.Now;
             var transactions = new Transactions();
-            var bankingService = new BankingService(transactions);
+            IBalanceRetriever balanceRetriever = new BalanceRetriever(transactions);
+            var bankingService = new BankingService(transactions, balanceRetriever);
             uint depositAmount = 200;
             bankingService.Deposit(depositAmount, today);
             uint withDrawAmount = 100;

@@ -14,9 +14,10 @@ namespace Banking.Tests
         {
             DateTime today = DateTime.Now;
             ITransactions transactions = Substitute.For<ITransactions>();
-            List<ITransaction> noTransactions = new List<ITransaction>();
-            transactions.GetAll().Returns(noTransactions);
-            var bankingService = new BankingService(transactions);
+            List<AccountStatement> noStatements = new List<AccountStatement>();
+            IBalanceRetriever balanceRetriever = Substitute.For<IBalanceRetriever>();
+            balanceRetriever.GetStatements().Returns(noStatements);
+            var bankingService = new BankingService(transactions, balanceRetriever);
 
             var balance = bankingService.PrintBalance();
 
@@ -28,12 +29,13 @@ namespace Banking.Tests
         {
             DateTime today = DateTime.Now;
             ITransactions transactions = Substitute.For<ITransactions>();
-            List<ITransaction> noTransactions = new List<ITransaction>
+            List<AccountStatement> statements = new List<AccountStatement>
             {
-                new Deposit(today, 100)
+                new AccountStatement(today, 100, 100)
             };
-            transactions.GetAll().Returns(noTransactions);
-            var bankingService = new BankingService(transactions);
+            IBalanceRetriever balanceRetriever = Substitute.For<IBalanceRetriever>();
+            balanceRetriever.GetStatements().Returns(statements);
+            var bankingService = new BankingService(transactions, balanceRetriever);
 
             var balance = bankingService.PrintBalance();
 
@@ -46,12 +48,13 @@ namespace Banking.Tests
         {
             DateTime today = DateTime.Now;
             ITransactions transactions = Substitute.For<ITransactions>();
-            List<ITransaction> noTransactions = new List<ITransaction>
+            List<AccountStatement> statements = new List<AccountStatement>
             {
-                new Withdraw(today, 100)
+                new AccountStatement(today, -100, -100)
             };
-            transactions.GetAll().Returns(noTransactions);
-            var bankingService = new BankingService(transactions);
+            IBalanceRetriever balanceRetriever = Substitute.For<IBalanceRetriever>();
+            balanceRetriever.GetStatements().Returns(statements);
+            var bankingService = new BankingService(transactions, balanceRetriever);
 
             var balance = bankingService.PrintBalance();
 
@@ -64,13 +67,14 @@ namespace Banking.Tests
         {
             DateTime today = DateTime.Now;
             ITransactions transactions = Substitute.For<ITransactions>();
-            List<ITransaction> noTransactions = new List<ITransaction>
-             {
-                new Deposit(today, 100),
-                new Deposit(today, 100)
+            List<AccountStatement> statements = new List<AccountStatement>
+            {
+                new AccountStatement(today, 100, 100),
+                new AccountStatement(today, 100, 200)
             };
-            transactions.GetAll().Returns(noTransactions);
-            var bankingService = new BankingService(transactions);
+            IBalanceRetriever balanceRetriever = Substitute.For<IBalanceRetriever>();
+            balanceRetriever.GetStatements().Returns(statements);
+            var bankingService = new BankingService(transactions, balanceRetriever);
 
             var balance = bankingService.PrintBalance();
 
@@ -85,13 +89,14 @@ namespace Banking.Tests
         {
             DateTime today = DateTime.Now;
             ITransactions transactions = Substitute.For<ITransactions>();
-            List<ITransaction> noTransactions = new List<ITransaction>
+            List<AccountStatement> statements = new List<AccountStatement>
             {
-                new Deposit(today, 100),
-                new Withdraw(today, 100)
+                new AccountStatement(today, 100, 100),
+                new AccountStatement(today, -100, 0)
             };
-            transactions.GetAll().Returns(noTransactions);
-            var bankingService = new BankingService(transactions);
+            IBalanceRetriever balanceRetriever = Substitute.For<IBalanceRetriever>();
+            balanceRetriever.GetStatements().Returns(statements);
+            var bankingService = new BankingService(transactions, balanceRetriever);
 
             var balance = bankingService.PrintBalance();
 
@@ -106,13 +111,14 @@ namespace Banking.Tests
         {
             DateTime today = DateTime.Now;
             ITransactions transactions = Substitute.For<ITransactions>();
-            List<ITransaction> noTransactions = new List<ITransaction>
+            List<AccountStatement> statements = new List<AccountStatement>
             {
-                new Withdraw(today, 100),
-                new Withdraw(today, 100)
+                new AccountStatement(today, -100, -100),
+                new AccountStatement(today, -100, -200)
             };
-            transactions.GetAll().Returns(noTransactions);
-            var bankingService = new BankingService(transactions);
+            IBalanceRetriever balanceRetriever = Substitute.For<IBalanceRetriever>();
+            balanceRetriever.GetStatements().Returns(statements);
+            var bankingService = new BankingService(transactions, balanceRetriever);
 
             var balance = bankingService.PrintBalance();
 
@@ -127,14 +133,15 @@ namespace Banking.Tests
         {
             DateTime today = DateTime.Now;
             ITransactions transactions = Substitute.For<ITransactions>();
-            List<ITransaction> noTransactions = new List<ITransaction>
+            List<AccountStatement> statements = new List<AccountStatement>
             {
-                new Deposit(today, 200),
-                new Withdraw(today.AddDays(1), 100),
-                new Deposit(today.AddDays(2), 100),
+                new AccountStatement(today.AddDays(2), 100, 200),
+                new AccountStatement(today.AddDays(1), -100, 100),
+                new AccountStatement(today, 200, 200)
             };
-            transactions.GetAll().Returns(noTransactions);
-            var bankingService = new BankingService(transactions);
+            IBalanceRetriever balanceRetriever = Substitute.For<IBalanceRetriever>();
+            balanceRetriever.GetStatements().Returns(statements);
+            var bankingService = new BankingService(transactions, balanceRetriever);
 
             var balance = bankingService.PrintBalance();
 
