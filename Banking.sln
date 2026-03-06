@@ -1,13 +1,23 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.29911.84
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.33424.131
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Banking", "Banking\Banking.csproj", "{5F196220-E154-4E21-9A2B-F506C771C7BA}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Banking.Tests", "Banking.Tests\Banking.Tests.csproj", "{F0FA7540-B445-4494-B5D5-7F82319A9257}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Banking.Application", "Banking.Application\Banking.Application.csproj", "{BA42F6D7-8185-4776-B324-976647EC6475}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Scripts", "Scripts", "{E86AD9F5-F988-467E-BDA6-7F05C5EE67C1}"
+	ProjectSection(SolutionItems) = preProject
+		Scripts\parameters.json = Scripts\parameters.json
+		Scripts\README.md = Scripts\README.md
+		Scripts\RessourceGroup.yaml = Scripts\RessourceGroup.yaml
+		Scripts\template.json = Scripts\template.json
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankAccount", "BankAccount\BankAccount.csproj", "{0897F214-54B0-4A18-BE10-E29A65325378}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +37,10 @@ Global
 		{BA42F6D7-8185-4776-B324-976647EC6475}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BA42F6D7-8185-4776-B324-976647EC6475}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BA42F6D7-8185-4776-B324-976647EC6475}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0897F214-54B0-4A18-BE10-E29A65325378}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0897F214-54B0-4A18-BE10-E29A65325378}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0897F214-54B0-4A18-BE10-E29A65325378}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0897F214-54B0-4A18-BE10-E29A65325378}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
